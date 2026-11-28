@@ -1,0 +1,21 @@
+[project]
+name = "karaoke-generator-backend"
+version = "0.1.0"
+description = "Motor local del Generador de Karaoke (FastAPI + audio-separator)"
+requires-python = ">=3.11"
+
+[tool.pyright]
+# Usa el entorno virtual aislado del backend para resolver dependencias.
+venvPath = "."
+venv = ".venv"
+extraPaths = ["."]
+include = ["app", "scripts"]
+exclude = [".venv", "**/__pycache__"]
+typeCheckingMode = "standard"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

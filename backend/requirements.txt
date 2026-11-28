@@ -1,0 +1,15 @@
+# Backend del Generador Local de Karaoke.
+
+# --- Hito 0: servidor HTTP local ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+
+# --- Hito 1 / Etapa 1: separación de audio en 2 stems ---
+# `gpu` habilita onnxruntime-gpu. En equipos sin NVIDIA usar `audio-separator[cpu]`.
+audio-separator[gpu]>=0.48
+# Dependencia no declarada por audio-separator 0.48 (la usan spec_utils/ensembler).
+audioread>=3.0
+# FFmpeg estático: se descarga en la primera ejecución, sin instalar en el sistema.
+static-ffmpeg>=3.0
+mutagen>=1.47
+psutil>=6.0

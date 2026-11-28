@@ -1,0 +1,7 @@
+# Reglas del Proyecto — Generador Local de Karaoke
+
+1. Antes de planificar o escribir código, consulta siempre `docs/PRD.md` para respetar la arquitectura, etapas y alcance.
+2. Política de modelos: NUNCA incluyas pesos de modelos en el repositorio ni los descargues al instalar dependencias. Todos los modelos deben ser libres/gratuitos y descargarse bajo demanda en la carpeta `models/`.
+3. Etapa 2 (Letras): NUNCA agregues edición manual de tiempos ni edición manual de coloreado en la interfaz. El usuario solo edita el texto de la letra (por ejemplo, para marcar coristas con `()`). La sincronización del `.lrc` y el archivo de coloreado los genera el modelo DESPUÉS de guardar el texto corregido.
+4. Hardware y rendimiento: Libera explícitamente la memoria VRAM de CUDA (`torch.cuda.empty_cache()`) al terminar procesos pesados de separación o STT.
+5. Trabaja por hitos pequeños y verificables. Al terminar cada etapa, explica brevemente cómo probarla antes de pasar a la siguiente.

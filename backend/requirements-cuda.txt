@@ -1,0 +1,11 @@
+# PyTorch con CUDA 13 para Windows/Linux con GPU NVIDIA.
+#
+# PyPI sirve una rueda de torch solo-CPU; para acelerar de verdad hay que instalar
+# desde el índice oficial de PyTorch, y usar la misma versión de CUDA que
+# onnxruntime-gpu (1.32 se compila contra CUDA 13.x).
+#
+#   .venv/Scripts/python -m pip install -r requirements-cuda.txt
+#
+--index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130

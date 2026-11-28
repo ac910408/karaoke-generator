@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+
+  --color-void: #06060a;
+  --color-panel: #0e0e16;
+  --color-panel-soft: #14141f;
+  --color-hairline: #232331;
+  --color-accent: #a855f7;
+  --color-accent-strong: #8b5cf6;
+  --color-accent-soft: #d8b4fe;
+  --color-mint: #34d399;
+  --color-coral: #fb7185;
+  --color-amber: #fbbf24;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #e4e4e7;
+    background-color: var(--color-void);
+    background-image:
+      radial-gradient(
+        58rem 38rem at 12% -12%,
+        color-mix(in oklab, var(--color-accent) 24%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        46rem 32rem at 92% -6%,
+        color-mix(in oklab, #22d3ee 16%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(
+        50rem 34rem at 52% 118%,
+        color-mix(in oklab, var(--color-accent) 14%, transparent),
+        transparent 62%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in oklab, white 12%, transparent);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-hairline/70 bg-panel/80 backdrop-blur-xl;
+    box-shadow:
+      0 40px 90px -50px rgb(0 0 0 / 0.95),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+
+  .ghost-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-hairline/80
+      bg-white/3 px-3 py-2 text-xs font-medium text-zinc-300 transition
+      hover:border-accent/40 hover:bg-accent/10 hover:text-white
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+      disabled:hover:border-hairline/80 disabled:hover:bg-white/3 disabled:hover:text-zinc-300;
+  }
+}

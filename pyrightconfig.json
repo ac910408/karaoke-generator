@@ -1,0 +1,8 @@
+{
+  "venvPath": "backend",
+  "venv": ".venv",
+  "extraPaths": ["backend"],
+  "include": ["backend/app", "backend/scripts"],
+  "exclude": ["backend/.venv", "**/__pycache__"],
+  "typeCheckingMode": "basic"
+}
